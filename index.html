@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчет по лабораторной работе</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #E0FFFF;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px 0;
+        }
+        .container {
+            width: 80%;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        h1, h2 {
+            color: #008080;
+            text-align: center;
+        }
+        .intro-text {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+        .screenshot-description {
+            background-color: #AFEEEE;
+            padding: 15px 25px;
+            margin: 20px auto;
+            border-radius: 8px;
+            border-left: 5px solid #008B8B;
+            text-align: left;
+        }
+        .screenshot-description h3 {
+            color: #008080;
+            margin-top: 0;
+        }
+        p {
+            margin: 10px 0;
+        }
+        .image-wrapper {
+            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .command {
+            background-color: #fbeed5;
+            color: #c0392b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Отчет по лабораторной работе: Работа с удаленным сервером</h1>
+        <p class="intro-text">В ходе выполнения работы были освоены навыки удаленного администрирования через <span class="command">SSH</span>, проверки сетевой связности, работы с DNS-записями и передачи файлов по протоколу <span class="command">SFTP</span>.</p>
+
+        <hr>
+
+        <h2>Пункт 1: Подключение к серверу по SSH</h2>
+        <div class="screenshot-description">
+            <h3>Скриншот 1: Успешная авторизация</h3>
+            <p>Выполнено подключение к учебному серверу <span class="command">kubsu-dev.ru</span> на порт <span class="command">58528</span>. На скриншоте виден процесс приветствия системы Ubuntu 24.04.2 LTS и информация о текущем состоянии системы (нагрузка, использование памяти и дискового пространства).</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="1.jpg" alt="Успешное подключение по SSH">
+        </div>
+
+        <hr>
+
+        <h2>Пункт 2: Проверка сетевой доступности</h2>
+        <div class="screenshot-description">
+            <h3>Скриншот 2: Использование утилиты ping</h3>
+            <p>С помощью команды <span class="command">ping kubsu.ru</span> была проверена доступность основного домена университета. Получен ответ от IP-адреса <span class="command">212.192.128.52</span>, потерь пакетов нет, среднее время отклика составило около 1.1 мс.</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="2.jpg" alt="Результат команды ping">
+        </div>
+
+        <hr>
+
+        <h2>Пункт 3: Работа с DNS (Определение A-записей и МХ-записей доменов)</h2>
+        <div class="screenshot-description">
+            <h3>Скриншоты 3 и 4: Утилита nslookup</h3>
+            <p>Выполнены запросы к DNS-серверу для определения IP-адресов доменов. Для домена <span class="command">kubsu.ru</span> определен адрес <span class="command">212.192.128.52</span>, а для тестового домена <span class="command">kubsu-dev.ru</span> — <span class="command">212.192.134.135</span>.</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="3.jpg" alt="Nslookup kubsu.ru">
+            <img src="4.jpg" alt="Nslookup kubsu-dev.ru">
+        </div>
+   <h3>Скриншоты 5 и 6:МХ-записи почтовых серверов </h3>
+            <p>Выполнены запросы МХ-записей.Для первого домена получен список почтовых сеовеолв с указанием их приоритетов. Запрос для второго домена показал их отсутсвие, что означает, что почтовые серверы для него не настроены</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="6.jpg" alt="Nslookup kubsu.ru">
+            <img src="7.jpg" alt="Nslookup kubsu-dev.ru">
+        </div>
+        <hr>
+    
+        <h2>Пункт 4: Определение даты регистрации доменов(whois)</h2>
+        <div class="screenshot-description">
+            <h3>Скриншот 5: Работа с утилитой whois</h3>
+            <p> Использована команда whois для просмотра регистрационных данных доменов. В полученном выводе успешно найдены даты регистрации данных ресурсов.</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="8.jpg" alt="whois kubsu.ru">
+             <img src="9.jpg" alt="whois kubsu-dev.ru">
+        </div>
+
+        <h2>Пункт 5: Передача файлов по протоколу SFTP</h2>
+        <div class="screenshot-description">
+            <h3>Скриншот 5: Работа в клиенте FileZilla</h3>
+            <p>Для загрузки файлов на сервер использовался клиент FileZilla. На скриншоте показан процесс синхронизации локальной папки <span class="command">webBack1</span> с удаленной директорией на сервере. Все файлы (изображения и index.html) успешно переданы.</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="5.jpg" alt="Интерфейс FileZilla и передача файлов">
+        </div>
+
+</body>
+</html>
